@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mvave-tankg-ble"
+version = "0.1.0"
+description = "Control an M-Vave Tank-G multi-effects guitar pedal over Bluetooth LE"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Hudson Brendon", email = "contato.hudsonbrendon@gmail.com" }]
+keywords = ["m-vave", "mvave", "cuvave", "tank-g", "bluetooth", "ble", "midi", "guitar", "home-assistant"]
+dependencies = ["bleak>=0.21"]
+
+[project.urls]
+Homepage = "https://github.com/hudsonbrendon/mvave-tankg-ble"
+Issues = "https://github.com/hudsonbrendon/mvave-tankg-ble/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.4"]
+
+[project.scripts]
+mvave-tankg = "mvave_tankg_ble.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mvave_tankg_ble"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
